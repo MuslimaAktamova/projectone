@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityBalance - Fitness & Arabic dance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #f8f9fa;
+            --bg-secondary: #ffffff;
+            --text-primary: #2c3e50;
+            --text-secondary: #666;
+            --gradient-start: #e8ecf0;
+            --gradient-end: #d4dce5;
+            --card-shadow: rgba(0, 0, 0, 0.1);
+            --border-color: #e0e0e0;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --text-primary: #e0e0e0;
+            --text-secondary: #b0b0b0;
+            --gradient-start: #2d2d2d;
+            --gradient-end: #1a1a1a;
+            --card-shadow: rgba(0, 0, 0, 0.5);
+            --border-color: #404040;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            padding: 12px 24px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px var(--card-shadow);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px var(--card-shadow);
+        }
+
+        .theme-icon {
+            font-size: 1.3em;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            transition: background 0.3s ease;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40%;
+            background: linear-gradient(135deg, #ff7b72 0%, #ff9b8a 100%);
+            border-radius: 0 0 50px 50px;
+            animation: waveFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes waveFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-image {
+            border-radius: 20px;
+            flex: 1;
+            animation: fadeInLeft 1s ease-out;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-content {
+            flex: 1;
+            background: var(--bg-secondary);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px var(--card-shadow);
+            animation: fadeInRight 1s ease-out;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .hero-content p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff7b72 0%, #ff9b8a 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 20px rgba(255, 123, 114, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 123, 114, 0.4);
+        }
+
+        /* Stats Section */
+        .stats {
+            max-width: 1200px;
+            margin: -80px auto 80px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px var(--card-shadow);
+            transition: transform 0.3s;
+            animation: fadeInUp 1s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff7b72 0%, #ff9b8a 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.5em;
+            color: white;
+        }
+
+        .stat-card h3 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .stat-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* Features Section */
+        .features {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .feature-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feature-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .feature-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .feature-image img {
+            width: 110%;
+            height: 300px;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+            transition: transform 0.5s;
+            object-fit: cover;
+        }
+
+        .feature-image:hover img {
+            transform: scale(1.05) rotate(3deg);
+        }
+
+        .feature-content {
+            flex: 1;
+        }
+
+        .feature-content h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .feature-content p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* Arab Section */
+        .arab-section {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            padding: 100px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .circle-decoration {
+            position: absolute;
+            border: radius 20px;
+            background: var(--bg-secondary);
+            opacity: 0.3;
+            animation: floatCircle 8s ease-in-out infinite;
+        }
+
+        .circle-1 {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            left: 5%;
+        }
+
+        .circle-2 {
+            width: 150px;
+            height: 150px;
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        @keyframes floatCircle {
+            0%, 100% {
+                transform: translate(0, 0);
+            }
+            50% {
+                transform: translate(30px, -30px);
+            }
+        }
+
+        .arab-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .arab-image {
+            flex: 1;
+            animation: fadeInLeft 1s ease-out;
+        }
+
+        .arab-image img {
+            width: 90%;
+            height: 300px;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            animation: float 3s ease-in-out infinite;
+            object-fit: cover;
+        }
+
+        .arab-content {
+            flex: 1;
+            background: linear-gradient(135deg, #ff7b72 0%, #ff9b8a 100%);
+            padding: 60px;
+            border-radius: 20px;
+            color: white;
+            box-shadow: 0 20px 60px rgba(255, 123, 114, 0.3);
+        }
+
+        .arab-content h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .arab-content p {
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #ff7b72;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .btn-secondary:hover {
+            transform: scale(1.05);
+        }
+
+        /* Location Section */
+        .location-section {
+            background: var(--bg-secondary);
+            padding: 80px 20px;
+        }
+
+        .location-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .location-container h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .location-container p {
+            color: var(--text-secondary);
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 450px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px var(--card-shadow);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            padding: 100px 20px;
+            position: relative;
+        }
+
+        .newsletter-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .newsletter-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 20px;
+            margin: 0 auto 40px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .newsletter-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .newsletter-form {
+            background: var(--bg-secondary);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px var(--card-shadow);
+        }
+
+        .newsletter-form h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff7b72;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #ff7b72 0%, #ff9b8a 100%);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: 60px 20px 30px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #ff7b72;
+        }
+
+        .footer-section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .footer-section h1 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .theme-toggle {
+                top: 10px;
+                right: 10px;
+                padding: 10px 16px;
+                font-size: 0.9em;
+            }
+
+            .hero-container,
+            .arab-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .feature-item,
+            .feature-item:nth-child(even) {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .hero-content h1 {
+                font-size: 2em;
+            }
+
+            .hero-content {
+                padding: 30px;
+            }
+
+            .feature-content h2 {
+                font-size: 1.8em;
+            }
+
+            .arab-content {
+                padding: 30px;
+            }
+
+            .arab-content h2 {
+                font-size: 1.8em;
+            }
+
+            .stats {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 15px;
+                margin: -60px 20px 60px;
+            }
+
+            .stat-card {
+                padding: 25px 15px;
+            }
+
+            .newsletter-form {
+                padding: 30px 20px;
+            }
+
+            .location-container h2,
+            .newsletter-form h2 {
+                font-size: 1.8em;
+            }
+
+            .map-container {
+                height: 300px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.6em;
+            }
+
+            .feature-content h2,
+            .arab-content h2 {
+                font-size: 1.5em;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                padding: 12px 30px;
+                font-size: 1em;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <span class="theme-icon">🌙</span>
+        <span class="theme-text">Dark Mode</span>
+    </button>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                    alt="Fitness">
+            </div>
+            <div class="hero-content">
+                <h1>Fitness & Arabcha raqs</h1>
+                <p>Tanangiz va ruhingiz uchun eng yaxshi mashqlar va raqslar. Biz bilan sog'lom hayot tarziga o'ting va
+                    o'zingizni yaxshi his eting. Professional murabbiylar bilan ishlang va natijalaringizni tezda
+                    ko'ring.</p>
+                <button class="btn-primary">Boshlab Berish</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-icon">🏃</div>
+            <h3>Faol</h3>
+            <p>Har bir mashg'ulot sizning harakatchan va energiyangizni oshiradi</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">💃</div>
+            <h3>Go'zal</h3>
+            <p>Arabcha raqs orqali nafislik va ishonchni uyg'otasiz.Har bir qadamda ayollik, nafislik va yumshoqlikni namoyon qiladi.</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🎵</div>
+            <h3>Ritmli</h3>
+            <p>Musiqa va harakat uyg'unligida mashg'ulotlardan zavq oling</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">❤️</div>
+            <h3>Sog'lom</h3>
+            <p>Fitness mashqlari tanangizni chiniqtirib, sog'lig'ingizni mustahkamlaydi.</p>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="feature-item">
+            <div class="feature-image">
+                <img src="https://sadaalomma.com/wp-content/uploads/2023/02/3d979c310ff570a41144c9adc2777db7.jpg"
+                    alt="Kegel experince">
+            </div>
+            <div class="feature-content">
+                <h2>Kegel mashq</h2>
+                <p>Kegel mashqlari pastki mushaklarni mustahkamlashga yordam beradi. Ularni muntazam bajarish sog'liq va
+                    quvvatni oshiradi.</p>
+                <p><strong>Dasturdan batafsil</strong></p>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <div class="feature-image">
+                <img src="https://play-lh.googleusercontent.com/4yL7tMZEZ1qN_NqjyrwBVNTk1pifjRNL1B5nWzXUnWEKYbbHv4YmvpYrTkyfPufctA=w526-h296-rw"alt="Koreyskiy experience">
+            </div>
+            <div class="feature-content">
+                <h2>Koreyskiy mashq</h2>
+                <p>Bu mashq qorinda yig'ilib qolgan yog'larni ketkazishga yordam beradi. Ular tanani chiroyli va sog'lom
+                    qiladi. Muntazam bajarilsa, orqa va bel mushaklarini ham mustahkamlaydi.</p>
+                <p><strong>Dasturdan batafsil</strong></p>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <div class="feature-image">
+                <img src="https://elleuzbekistan.com/wp-content/uploads/2025/03/IMG_2674.jpg"
+                    alt="aerobics">
+            </div>
+            <div class="feature-content">
+                <h2>Aerobika</h2>
+                <p>Aerobika-bu tanani chiniqtiruvchi va yurak-qon tomir tizimini mustahkamlovchi jismoniy mashq turidir.
+                    U ortiqcha vazndan xalos bo'lishga yordam beradi!</p>
+                <p><strong>Dasturdan batafsil</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Arab Section -->
+    <section class="arab-section">
+        <div class="circle-decoration circle-1"></div>
+        <div class="circle-decoration circle-2"></div>
+        <div class="arab-container">
+            <div class="arab-image">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGraCNCcfW9-yevdrQMrm_Cp-P-MsvqM2aPA&s"
+                    alt="Arabic">
+            </div>
+            <div class="arab-content">
+                <h2>Arabcha raqs</h2>
+                <p>Arabcha raqs guruhida harakatlar 0 dan boshlab bosqichma-bosqich o'rgatiladi.
+                    Bu mashg'ulotlar go'zallik, ishonch va plastikani rivojlantiradi.Bu guruh yangi boshlovchilar uchun
+                    qulay va qiziqarli tarzda dars o'tadi.</p>
+                <p>Bizning o'qituvchilar — o'z ishining ustalari bo'lib, har bir o'quvchiga e'tibor va mehr bilan
+                    yondashadilar.
+                    Ular sabr-toqatli, ilhomlantiruvchi va sizning maqsadingizga erishishingiz uchun har doim
+                    qo'llab-quvvatlaydilar.</p>
+                <button class="btn-secondary">Ro'yxatdan O'tish</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-item">
+            <div class="feature-image">
+                <img src="https://images.onlymyhealth.com/imported/images/2023/May/12_May_2023/Main-dance-workouts.jpg"
+                    alt="Zumba">
+            </div>
+            <div class="feature-content">
+                <h2>Zumba raqsi</h2>
+                <p>Zumba raqsi quvnoq musiqa ostida harakat qilib, kayfiyat va energiyani oshiradi.Bu raqs orqali
+                    sog'lomlik, ishonch va zavqni birlashtirasiz.Zumba darslari stressni kamaytirib, tanani yengil va
+                    faol qiladi.har bir harakatda quvonch va erkinlikni his ettiradi.!</p>
+                <p><strong>Dasturdan batafsil</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location-section">
+        <div class="location-container">
+            <h2>📍 Bizning Manzil</h2>
+            <p>Farg'ona shahar. Biz sizni kutamiz!</p>
+            <div class="map-container">
+               <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3038.818838198607!2d71.78380307582597!3d40.390707571443826!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38bb83680049b4c7%3A0x915b330e49e15b9a!2s9QRP%2BGH3%2C%20Farg&#39;ona%2C%20Farg&#39;ona%20Viloyati%2C%20O%CA%BBzbekiston!5e0!3m2!1suz!2s!4v1763022092834!5m2!1suz!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="newsletter-container">
+            <div class="newsletter-image">
+                <img src="https://api.darakchi.uz/media/news_preview/2024/07/27/8rtn9ocFgv-wryOsofDb3KTHaizwF5Cs-xl.medium.webp" 
+                    alt="Newsletter">
+            </div>
+            <div class="newsletter-form">
+                <h2>Jamoamizga qo'shiling</h2>
+                <form id="newsletter-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Ismingiz" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email manzilingiz" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Telefon raqamingiz" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Obuna Bo'lish</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h1>CityBalance</h1>
+                <p>CityBalance — sog'lom turmush tarzini targ'ib qiluvchi zamonaviy fitnes markazi. Bu yerda har bir inson o'z tanasi va ruhini muvozanatga keltiradi.</p>
+                <p>Professional murabbiylar jismoniy faollik, sog'lom ovqatlanish va motivatsiyani uyg'unlashtirgan holda sizni orzudagi natijalarga olib boradi.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Bizning Xizmatlar</h3>
+                <p>Fitness mashg'ulotlari</p>
+                <p>Arabcha raqs darslari</p>
+                <p>Zumba raqsi</p>
+                <p>Shaxsiy murabbiylik</p>
+                <p>Guruh mashg'ulotlari</p>
+            </div>
+            <div class="footer-section">
+                <h3>Aloqa</h3>
+                <p>📍 Farg'ona shahar,Sanoat ko'chasi</p>
+                <p>📞 +998 97 627 37 88</p>
+                <div style="display: flex; align-items: center; gap: 5px;">
+                    <img src="./instagram.icon.svg" style="width: 25px;" alt="">
+                    <a href="https://www.instagram.com/arabic_dance_fergana?igsh=dHRkanU1eTZubGQ1" style="padding-bottom: 5px; text-decoration: none;">arabic_dance_fergana.uz</a>
+                </div>
+                <p>🕘 Har kuni: 14:00 - 18:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CityBalance. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tema o'zgartirish funksiyasi
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            
+            // Tugma matnini yangilash
+            const themeIcon = document.querySelector('.theme-icon');
+            const themeText = document.querySelector('.theme-text');
+            
+            if (newTheme === 'dark') {
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light Mode';
+            } else {
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark Mode';
+            }
+            
+            // Foydalanuvchi tanlovini saqlash
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Scroll animatsiyalari
+        function checkScroll() {
+            const featureItems = document.querySelectorAll('.feature-item');
+            
+            featureItems.forEach(item => {
+                const itemTop = item.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (itemTop < windowHeight - 100) {
+                    item.classList.add('visible');
+                }
+            });
+        }
+
+        // Form yuborish
+        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Tabriklaymiz! Siz muvaffaqiyatli ro\'yxatdan o\'tdingiz. Tez orada siz bilan bog\'lanamiz.');
+            this.reset();
+        });
+
+        // Sahifa yuklanganda
+        document.addEventListener('DOMContentLoaded', function() {
+            // Saqlangan temani yuklash
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            
+            // Tugma matnini moslashtirish
+            const themeIcon = document.querySelector('.theme-icon');
+            const themeText = document.querySelector('.theme-text');
+            
+            if (savedTheme === 'dark') {
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light Mode';
+            } else {
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark Mode';
+            }
+            
+            // Scroll animatsiyalarini boshlash
+            checkScroll();
+            window.addEventListener('scroll', checkScroll);
+        });
+    </script>
+</body>
+
+</html>
